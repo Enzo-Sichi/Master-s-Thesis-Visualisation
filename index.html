@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poincare Mueller Visualizations</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__title">Poincare Lab</div>
+          <div class="brand__subtitle">Interactive optics explorer</div>
+        </div>
+
+        <div class="section">
+          <label class="label" for="chapterSelect">Chapter</label>
+          <select id="chapterSelect" class="select">
+            <option value="poincare">Poincare sphere</option>
+            <option value="media">Media gallery</option>
+          </select>
+        </div>
+
+        <div id="controlsPoincare" class="controls">
+          <div class="section">
+            <label class="label" for="componentSelect">Component</label>
+            <select id="componentSelect" class="select">
+              <option value="waveplate">Waveplate</option>
+              <option value="qwp">Quarter-wave plate</option>
+              <option value="hwp">Half-wave plate</option>
+              <option value="polarizer">Polarizer</option>
+              <option value="custom">Custom Mueller</option>
+            </select>
+          </div>
+
+          <div class="section" data-control="waveplate">
+            <label class="label" for="thetaSlider">Fast-axis angle (deg)</label>
+            <div class="slider-row">
+              <input id="thetaSlider" type="range" min="0" max="180" value="0" />
+              <span id="thetaValue" class="value">0</span>
+            </div>
+          </div>
+
+          <div class="section" data-control="waveplate">
+            <label class="label" for="deltaSlider">Retardance (rad)</label>
+            <div class="slider-row">
+              <input id="deltaSlider" type="range" min="0" max="6.283" step="0.01" value="2.356" />
+              <span id="deltaValue" class="value">2.36</span>
+            </div>
+          </div>
+
+          <div class="section" data-control="polarizer">
+            <label class="label" for="polarizerAngle">Polarizer axis (deg)</label>
+            <div class="slider-row">
+              <input id="polarizerAngle" type="range" min="0" max="180" value="22.5" step="0.1" />
+              <span id="polarizerValue" class="value">22.5</span>
+            </div>
+          </div>
+
+          <div class="section" data-control="polarizer">
+            <label class="label" for="extRatio">Extinction ratio</label>
+            <div class="slider-row">
+              <input id="extRatio" type="range" min="1" max="200" value="20" step="1" />
+              <span id="extRatioValue" class="value">20</span>
+            </div>
+          </div>
+
+          <div class="section">
+            <label class="label" for="depolarization">Depolarization (0..1)</label>
+            <div class="slider-row">
+              <input id="depolarization" type="range" min="0" max="1" value="0.6" step="0.01" />
+              <span id="depolarizationValue" class="value">0.60</span>
+            </div>
+          </div>
+
+          <div class="section" data-control="custom">
+            <label class="label" for="customMueller">Custom Mueller (16 comma values)</label>
+            <textarea id="customMueller" class="textarea" rows="4">
+1,0,0.2,0.4,
+0.9,0.2,0.4,0,
+0.1,0,0.7,0,
+0,0.6,0,0.4
+            </textarea>
+          </div>
+        </div>
+
+        <div id="controlsMedia" class="controls controls--hidden">
+          <div class="section">
+            <div class="label">Media viewer</div>
+            <p class="help">
+              Drop a GIF or MP4 into the media folder and update the URL in app.js.
+              This section is a placeholder for future chapters.
+            </p>
+          </div>
+        </div>
+
+        <div class="section footer">
+          <div class="help">Rotate: drag. Zoom: scroll. Reset: double click.</div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <section id="chapterPoincare" class="chapter">
+          <div class="stage-header">
+            <h1>Poincare sphere</h1>
+            <p>Input axis points (rings) mapped through the Mueller component.</p>
+          </div>
+          <div id="threeContainer" class="canvas-wrap"></div>
+        </section>
+
+        <section id="chapterMedia" class="chapter chapter--hidden">
+          <div class="stage-header">
+            <h1>Media gallery</h1>
+            <p>Use this slot for GIFs, videos, or any visual assets.</p>
+          </div>
+          <div class="media-placeholder">
+            <div class="media-frame">
+              <div class="media-title">Add your media here</div>
+              <div class="media-subtitle">Replace with an &lt;img&gt; or &lt;video&gt; tag.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

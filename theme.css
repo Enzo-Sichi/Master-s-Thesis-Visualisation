@@ -1,0 +1,25 @@
+:root {
+  /* Core palette */
+  --bg: #f6f0e8; /* option: #f4efe9 | #f8f2ea */
+  --bg-alt: #efe6da; /* option: #ece2d7 | #f2e7da */
+  --panel: #1f2a34; /* option: #1b252d | #222f39 */
+  --panel-soft: #263543; /* option: #283746 | #2a3948 */
+  --text: #111214; /* option: #0f1012 | #15171a */
+  --text-muted: #5c6a73; /* option: #55626b | #6a7780 */
+  --accent: #e07a3f; /* option: #d7693a | #e18c55 */
+  --accent-dark: #b5542c; /* option: #a64f2d | #bf5a2f */
+  --accent-light: #f1b18d; /* option: #efb99b | #f3a878 */
+  --ring: rgba(224, 122, 63, 0.4); /* option: rgba(225, 140, 85, 0.45) */
+
+  /* Scene colors (Three.js) */
+  --scene-bg: #f7efe4; /* option: #f3e6d5 | #f8efe4 */
+  --scene-sphere: #f9e9d6; /* option: #f7dfc5 | #f7eadb */
+  --scene-axis: #e07a3f; /* option: #d7693a | #e18c55 */
+  --scene-input: #b48bd6; /* option: #b48bd6 | #7db7d9 */
+  --scene-output: #1e3f66; /* option: #244a73 | #163553 */
+  --scene-light: #ffffff; /* option: #fefaf4 | #f8f3ed */
+
+  /* Shape + depth */
+  --radius: 16px; /* option: 14px | 20px */
+  --shadow: 0 30px 80px rgba(28, 29, 34, 0.18); /* option: 0 24px 60px rgba(28, 29, 34, 0.16) */
+}
