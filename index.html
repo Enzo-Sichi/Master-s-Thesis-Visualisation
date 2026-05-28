@@ -25,12 +25,12 @@
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
-          <div class="brand__title">Poincare Lab</div>
-          <div class="brand__subtitle">Interactive optics explorer</div>
+          <div class="brand__title">Master's Thesis Visualisations</div>
+          <div class="brand__subtitle">Interactive polarization explorer</div>
         </div>
 
         <div class="section">
-          <label class="label" for="chapterSelect">Chapter</label>
+          <label class="label" for="chapterSelect">Section</label>
           <select id="chapterSelect" class="select">
             <option value="poincare">Poincare sphere</option>
             <option value="media">Media gallery</option>
@@ -45,11 +45,10 @@
               <option value="qwp">Quarter-wave plate</option>
               <option value="hwp">Half-wave plate</option>
               <option value="polarizer">Polarizer</option>
-              <option value="custom">Custom Mueller</option>
             </select>
           </div>
 
-          <div class="section" data-control="waveplate">
+          <div class="section" data-control="retarder-angle">
             <label class="label" for="thetaSlider">Fast-axis angle (deg)</label>
             <div class="slider-row">
               <input id="thetaSlider" type="range" min="0" max="180" value="0" />
@@ -58,10 +57,20 @@
           </div>
 
           <div class="section" data-control="waveplate">
-            <label class="label" for="deltaSlider">Retardance (rad)</label>
+            <label class="label" for="deltaSlider">Retardance (×π)</label>
             <div class="slider-row">
-              <input id="deltaSlider" type="range" min="0" max="6.283" step="0.01" value="2.356" />
-              <span id="deltaValue" class="value">2.36</span>
+              <input id="deltaSlider" type="range" min="0" max="2" step="0.01" value="0.75" list="retardanceTicks" />
+              <datalist id="retardanceTicks">
+                <option value="0.5" label="QWP"></option>
+                <option value="1" label="HWP"></option>
+                <option value="1.5" label="QWP"></option>
+              </datalist>
+              <span id="deltaValue" class="value">0.75π</span>
+            </div>
+            <div class="slider-ticks" aria-hidden="true">
+              <span style="left: 25%">QWP</span>
+              <span style="left: 50%">HWP</span>
+              <span style="left: 75%">QWP</span>
             </div>
           </div>
 
@@ -88,24 +97,18 @@
               <span id="depolarizationValue" class="value">0.60</span>
             </div>
           </div>
-
-          <div class="section" data-control="custom">
-            <label class="label" for="customMueller">Custom Mueller (16 comma values)</label>
-            <textarea id="customMueller" class="textarea" rows="4">
-1,0,0.2,0.4,
-0.9,0.2,0.4,0,
-0.1,0,0.7,0,
-0,0.6,0,0.4
-            </textarea>
+          <div class="polarization-card">
+            <div class="polarization-card__title">Mueller matrix</div>
+            <div id="muellerMatrix"></div>
           </div>
+
         </div>
 
         <div id="controlsMedia" class="controls controls--hidden">
           <div class="section">
             <div class="label">Media viewer</div>
             <p class="help">
-              Drop a GIF or MP4 into the media folder and update the URL in app.js.
-              This section is a placeholder for future chapters.
+              Videos from the vortex with moving polarizer acquisition.
             </p>
           </div>
         </div>
@@ -119,20 +122,154 @@
         <section id="chapterPoincare" class="chapter">
           <div class="stage-header">
             <h1>Poincare sphere</h1>
-            <p>Input axis points (rings) mapped through the Mueller component.</p>
+            <p>Input polarization state (rings) mapped through the Mueller component to output polarization state (points).</p>
           </div>
-          <div id="threeContainer" class="canvas-wrap"></div>
+          <div class="poincare-workspace">
+            <div id="threeContainer" class="canvas-wrap"></div>
+            <aside class="polarization-viewer">
+              <div class="label">Polarization viewer</div>
+              <p class="help">Click a colored ring or point in the sphere to see the input into output polarization.</p>
+              <div class="polarization-card">
+                <div class="polarization-card__title">Input</div>
+                <div id="polarizationInput"></div>
+              </div>
+              <div class="polarization-card">
+                <div class="polarization-card__title">Output</div>
+                <div id="polarizationOutput"></div>
+              </div>
+            </aside>
+          </div>
         </section>
 
         <section id="chapterMedia" class="chapter chapter--hidden">
           <div class="stage-header">
-            <h1>Media gallery</h1>
-            <p>Use this slot for GIFs, videos, or any visual assets.</p>
+            <h1>Media Gallery</h1>
+            <p>MP4 visualisations of recovered polarization quantities from different acquisitions.</p>
           </div>
-          <div class="media-placeholder">
-            <div class="media-frame">
-              <div class="media-title">Add your media here</div>
-              <div class="media-subtitle">Replace with an &lt;img&gt; or &lt;video&gt; tag.</div>
+
+          <div class="media-section">
+            <h2 class="media-section__title">Glasses fixed with rotating polarizer</h2>
+            <p class="media-section__desc">Dual camera capture with fixed glasses and continuously rotating polarizer.</p>
+            <div class="media-gallery">
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_AoLP.mp4" type="video/mp4" />
+                </video>
+                <h3>Angle of linear polarization</h3>
+                <p>AoLP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_DoP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of polarization</h3>
+                <p>DoP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_DoLP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of linear polarization</h3>
+                <p>DoLP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_DoCP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of circular polarization</h3>
+                <p>DoCP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_S1.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S1</h3>
+                <p>S1</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_S2.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S2</h3>
+                <p>S2</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="20260527%20glasses%20fixed%20with%20rotating%20polarizer/h264/dual_capture_fixed_S3.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S3</h3>
+                <p>S3</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="media-section">
+            <h2 class="media-section__title">Vortex with moving polarizer</h2>
+            <p class="media-section__desc">Dual camera capture of vortex pattern with continuously rotating polarizer.</p>
+            <div class="media-gallery">
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_AoLP.mp4" type="video/mp4" />
+                </video>
+                <h3>Angle of linear polarization</h3>
+                <p>AoLP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_DoP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of polarization</h3>
+                <p>DoP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_DoLP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of linear polarization</h3>
+                <p>DoLP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_DoCP.mp4" type="video/mp4" />
+                </video>
+                <h3>Degree of circular polarization</h3>
+                <p>DoCP</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_S1.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S1</h3>
+                <p>S1</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_S2.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S2</h3>
+                <p>S2</p>
+              </article>
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="vortex%20with%20polar%20moving%20continuously/h264/dual_capture_S3.mp4" type="video/mp4" />
+                </video>
+                <h3>Stokes S3</h3>
+                <p>S3</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="media-section">
+            <h2 class="media-section__title">Glucose AoLP</h2>
+            <p class="media-section__desc">Angle of linear polarization measurement from glucose sample.</p>
+            <div class="media-gallery">
+              <article class="media-card">
+                <video class="media-video" controls preload="metadata">
+                  <source src="Glucose%20AoLP/h264/StokesVideo_20260526_165657_629599_glucose_1_cc_cam2_glucose_1cc_cam1_AoLP.mp4" type="video/mp4" />
+                </video>
+                <h3>Angle of linear polarization</h3>
+                <p>AoLP — Glucose 1cc dual camera</p>
+              </article>
             </div>
           </div>
         </section>

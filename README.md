@@ -14,3 +14,5 @@ Interactive visualisations for the work I realised in my master thesis.
 - `mueller.js`: physics (Mueller matrices + Stokes transforms).
 - `poincare.js`: Three.js scene setup and rendering.
 - `style.css`: visual design.
+
+online hosting : : https://enzo-sichi.github.io/Master-s-Thesis-Visualisation/

@@ -57,8 +57,11 @@ export function hwp(thetaRad) {
 }
 
 export function applyMuellerToPoint(mueller, stokes, depolarization) {
-  const s0 = 1;
-  const sIn = [s0, stokes[0], stokes[1], stokes[2]];
+  if (!mueller) {
+    return [stokes[0], stokes[1], stokes[2]];
+  }
+
+  const sIn = [1, stokes[0], stokes[1], stokes[2]];
   const sOut = multiplyMatrixVector(mueller, sIn);
   sOut[1] *= depolarization;
   sOut[2] *= depolarization;
@@ -90,25 +93,6 @@ export function colorPoints(points) {
   });
 }
 
-export function parseCustomMueller(text) {
-  const values = text
-    .replace(/\n/g, ",")
-    .split(",")
-    .map((value) => value.trim())
-    .filter((value) => value.length > 0)
-    .map((value) => Number(value));
-
-  if (values.length !== 16 || values.some((value) => Number.isNaN(value))) {
-    return null;
-  }
-
-  const matrix = [];
-  for (let i = 0; i < 4; i += 1) {
-    matrix.push(values.slice(i * 4, i * 4 + 4));
-  }
-  return matrix;
-}
-
 function multiplyMatrixVector(matrix, vector) {
   const out = [0, 0, 0, 0];
   for (let i = 0; i < 4; i += 1) {
@@ -119,4 +103,43 @@ function multiplyMatrixVector(matrix, vector) {
     out[i] = sum;
   }
   return out;
+}
+
+function zero4x4() {
+  return [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
+}
+
+function addMatrices(a, b) {
+  const out = zero4x4();
+  for (let row = 0; row < 4; row += 1) {
+    for (let col = 0; col < 4; col += 1) {
+      out[row][col] = a[row][col] + b[row][col];
+    }
+  }
+  return out;
+}
+
+function scaleMatrix(matrix, scale) {
+  const out = zero4x4();
+  for (let row = 0; row < 4; row += 1) {
+    for (let col = 0; col < 4; col += 1) {
+      out[row][col] = matrix[row][col] * scale;
+    }
+  }
+  return out;
+}
+
+function seededUnit(index, seed) {
+  const value = Math.sin((index + 1) * 127.1 + seed * 311.7) * 43758.5453123;
+  return value - Math.floor(value);
+}
+
+function noise2d(x, y) {
+  const value = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453123;
+  return value - Math.floor(value);
 }
